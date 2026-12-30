@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow_Home</class>
+ <widget class="QMainWindow" name="MainWindow_Home">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>500</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1000</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>智能语音笔记助手-录音</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QLabel#lbl_welcome {
+    color: white; 
+    background-color: rgba(0,0,0,0.5); 
+    padding: 10px; 
+    border-radius: 8px;
+    background-image: url(./bg.png); /* 背景图放UI文件同目录 */
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+/* 录音相关按钮（开始/暂停/停止/结束） */
+QPushButton {
+    outline: none;
+    border-image: none;
+    background: none;
+    qproperty-flat: false;
+}
+
+/* 录音控制按钮（开始/暂停/停止/结束） */
+#btn_stat_record, #btn_pause_record, #btn_stop_record, #btn_end_record {
+    /* 强制背景生效：先清空默认，再设渐变 */
+    background: none;
+    background-color: rgba(100, 180, 255, 0.3) !important;
+    /* 渐变底色（可选，替换纯色背景） */
+    /* background: linear-gradient(to bottom, rgba(100, 180, 255, 0.4), rgba(0, 120, 255, 0.3)) !important; */
+    
+    /* 边框强制生效 */
+    border: 2px solid #00BFFF !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    
+    /* 文字样式强制生效 */
+    color: #ffffff !important;
+    font-family: &quot;微软雅黑&quot; !important;
+    font-size: 25px !important;
+    font-weight: bold !important;
+    text-shadow: 1px 0 0 #003399, 0 1px 0 #003399, 
+                 -1px 0 0 #003399, 0 -1px 0 #003399 !important;
+    
+    /* 科技感发光 */
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.3) !important;
+}
+
+/* 悬浮态：强制覆盖 */
+#btn_stat_record:hover, #btn_pause_record:hover, #btn_stop_record:hover, #btn_end_record:hover {
+    background-color: rgba(0, 120, 255, 0.8) !important;
+    border-color: #66FFFF !important;
+    color: #F0F8FF !important;
+    text-shadow: 0 0 8px #ffffff !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5) !important;
+    transform: scale(1.03);
+    transition: all 0.2s ease;
+}
+
+/* 按下态：强制覆盖 */
+#btn_stat_record:pressed, #btn_pause_record:pressed, #btn_stop_record:pressed, #btn_end_record:pressed {
+    background-color: rgba(0, 80, 200, 0.9) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+    transform: scale(0.98);
+}
+
+/* 本地音频按钮（差异化样式） */
+#btn_import_audio {
+    /* 核心修改：清空默认背景后，叠加「背景图+纯色底色」（取消透明） */
+    background: url(下载.png) no-repeat center center !important; /* 背景图居中，不平铺 */
+    background-size: cover !important; /* 图片覆盖整个按钮，无空白 */
+    background-color: rgba(255, 165, 0, 1) !important; /* 不透明度设为1，取消透明 */
+    background-blend-mode: overlay !important; /* 图片与底色叠加融合（可选，增强效果） */
+
+    /* 保留你原有样式 */
+    border: 2px solid #FFD700 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    color: #ffffff !important;
+    font-family: &quot;微软雅黑&quot; !important;
+    font-size: 25px !important;
+    font-weight: bold !important;
+    text-shadow: 1px 0 0 #8B4513, 0 1px 0 #8B4513, 
+                 -1px 0 0 #8B4513, 0 -1px 0 #8B4513 !important;
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.3) !important;
+}
+
+#btn_import_audio:hover {
+    /* 悬浮时同步更新背景（保留图片，调整底色和效果） */
+    background-color: rgba(255, 140, 0, 1) !important; /* 取消透明 */
+    background-blend-mode: soft-light !important; /* 悬浮时叠加模式变化（可选） */
+    border-color: #FFFF00 !important;
+    text-shadow: 0 0 8px #ffffff !important;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.5) !important;
+    transform: scale(1.03) !important; /* 加!important确保生效 */
+    transition: all 0.2s ease !important;
+}
+
+#btn_import_audio:pressed {
+    /* 按下时同步更新背景 */
+    background-color: rgba(255, 100, 0, 1) !important; /* 取消透明 */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+    transform: scale(0.98) !important; /* 加!important确保生效 */
+}
+#label_record_status {
+    color: #ffffff;
+    font-family: &quot;微软雅黑&quot;;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 0 0 #003399, 0 1px 0 #003399, 
+                 -1px 0 0 #003399, 0 -1px 0 #003399;
+    /* 渐变背景+发光边框 */
+    background: linear-gradient(to right, rgba(0, 80, 200, 0.2), rgba(0, 120, 255, 0.2));
+    border: 1px solid #00BFFF;
+    border-radius: 6px;
+    padding: 6px 10px;
+    qproperty-alignment: AlignCenter;
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.3);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="enabled">
+    <bool>true</bool>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">#centralwidget {
+     border-image: url(首页.png);
+}
+</string>
+   </property>
+   <widget class="QPushButton" name="btn_import_audio">
+    <property name="geometry">
+     <rect>
+      <x>820</x>
+      <y>460</y>
+      <width>181</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>本地音频</string>
+    </property>
+    <property name="autoDefault">
+     <bool>true</bool>
+    </property>
+    <property name="default">
+     <bool>true</bool>
+    </property>
+    <property name="flat">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_record_status">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>240</y>
+      <width>507</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>50</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>50</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#label_record_status {
+    color: #ffffff;
+    font-family: &quot;微软雅黑&quot;;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 0 0 #003399, 0 1px 0 #003399, 
+                 -1px 0 0 #003399, 0 -1px 0 #003399;
+    /* 渐变背景+发光边框 */
+    background: linear-gradient(to right, rgba(0, 80, 200, 0.2), rgba(0, 120, 255, 0.2));
+    border: 1px solid #00BFFF;
+    border-radius: 6px;
+    padding: 6px 10px;
+    qproperty-alignment: AlignCenter;
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.3);
+}</string>
+    </property>
+    <property name="text">
+     <string>未录音</string>
+    </property>
+   </widget>
+   <widget class="QWidget" name="horizontalLayoutWidget_2">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>230</y>
+      <width>202</width>
+      <height>299</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout">
+     <property name="spacing">
+      <number>42</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_stat_record">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>181</width>
+         <height>71</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>开始录音</string>
+       </property>
+       <property name="autoDefault">
+        <bool>true</bool>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+       <property name="flat">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_pause_record">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+         <horstretch>181</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>181</width>
+         <height>71</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>停止录音</string>
+       </property>
+       <property name="autoDefault">
+        <bool>true</bool>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+       <property name="flat">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_stop_record">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>181</width>
+         <height>71</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>结束录音</string>
+       </property>
+       <property name="autoDefault">
+        <bool>true</bool>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+       <property name="flat">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLabel" name="label_welcome">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>20</y>
+      <width>531</width>
+      <height>181</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">#label_welcome {
+    color: #ffffff;          /* 白色填充 */
+    font-family: &quot;黑体&quot;;
+    font-size: 45px;
+    font-weight: bold;
+    /* 多重阴影模拟描边：4个方向的蓝色阴影，形成完整描边 */
+    text-shadow: 1px 0 0 #0066CC, 0 1px 0 #0066CC, 
+                 -1px 0 0 #0066CC, 0 -1px 0 #0066CC;
+    qproperty-alignment: AlignCenter;
+    /* 可选：Label加浅蓝背景板，进一步突出 */
+    background-color: rgba(0, 80, 200, 0.15);
+    border: 2px solid #0099FF;
+    border-radius: 10px;
+    padding: 12px;
+}</string>
+    </property>
+    <property name="text">
+     <string>欢迎使用智能语音助手</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1000</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

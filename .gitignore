@@ -1,0 +1,96 @@
+# ========================
+# Python 缓存与编译产物
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ========================
+# 虚拟环境与依赖
+# ========================
+.venv/
+venv/
+env/
+ENV/
+conda-meta/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ========================
+# 环境变量与密钥（切勿提交）
+# ========================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+
+# ========================
+# 模型权重 / 缓存（Whisper 等，体积大不入库）
+# ========================
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.ggml
+whisper/
+models/
+.cache/
+.cache/whisper/
+
+# ========================
+# 运行时生成的音频文件
+# ========================
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+temp_segment_*.wav
+standard_*.wav
+
+# ========================
+# 运行时生成 / 导出的文本文件
+# ========================
+input.txt
+output.txt
+record.txt
+总结结果.txt
+/text
+
+# ========================
+# 日志与临时文件
+# ========================
+*.log
+*.tmp
+*.bak
+*~
+
+# ========================
+# IDE / 编辑器配置
+# ========================
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ========================
+# 操作系统文件
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
